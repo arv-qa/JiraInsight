@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira Desktop Client - Web-based Issue Viewer</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8fafc;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1e40af;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #1f2937;
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #374151;
+            font-size: 1.3rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        .feature-card h4 {
+            color: #1e40af;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .tech-item {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #bfdbfe;
+        }
+        .tech-item strong {
+            color: #1d4ed8;
+        }
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .installation-steps {
+            counter-reset: step-counter;
+        }
+        .installation-steps li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+        .installation-steps li::marker {
+            content: counter(step-counter) ". ";
+            font-weight: bold;
+            color: #3b82f6;
+        }
+        .badge {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+        .architecture-diagram {
+            text-align: center;
+            font-family: monospace;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+        .warning {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning h4 {
+            color: #d97706;
+            margin-top: 0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Jira Desktop Client</h1>
+        <p class="subtitle">A modern web-based Jira issue viewer that connects to your Jira Cloud instance and displays issue details in a clean, desktop-like interface.</p>
+
+        <div class="screenshot-placeholder">
+            Application Screenshot Coming Soon
+        </div>
+
+        <h2>✨ Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>🔐 Secure Authentication</h4>
+                <p>Connect using Jira API tokens with real-time credential validation. Your credentials are verified before saving and stored securely in memory.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🔍 Quick Issue Lookup</h4>
+                <p>Search for specific issues by key (e.g., JIRA-1234) with instant results and comprehensive issue information display.</p>
+            </div>
+            <div class="feature-card">
+                <h4>⚡ Advanced JQL Search</h4>
+                <p>Execute custom JQL queries to find multiple issues with support for complex filtering and up to 50 results per query.</p>
+            </div>
+            <div class="feature-card">
+                <h4>📋 Detailed Issue View</h4>
+                <p>View comprehensive issue information including summary, description, status, assignee, reporter, priority, sprint info, subtasks, and comments.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🎨 Responsive Design</h4>
+                <p>Modern UI built with Tailwind CSS and shadcn/ui components that works perfectly on desktop and mobile devices.</p>
+            </div>
+            <div class="feature-card">
+                <h4>⚠️ Error Handling</h4>
+                <p>User-friendly error messages, real-time validation, and visual feedback during all API operations.</p>
+            </div>
+        </div>
+
+        <h2>🏗️ Technical Architecture</h2>
+        
+        <div class="architecture-diagram">
+            <pre>
+┌─────────────────────────────────────────────────────────────┐
+│                   Jira Desktop Client                       │
+├─────────────────────────────────────────────────────────────┤
+│  Frontend (React 18 + TypeScript + Vite)                   │
+│  ├── Authentication Modal                                   │
+│  ├── Search Components (Quick + JQL)                       │
+│  ├── Issue List & Details Views                            │
+│  └── UI Components (shadcn/ui + Tailwind CSS)              │
+├─────────────────────────────────────────────────────────────┤
+│  Backend (Express.js + Node.js)                            │
+│  ├── API Routes (/api/jira/*)                              │
+│  ├── Credential Management                                  │
+│  ├── Jira API Integration                                   │
+│  └── In-Memory Storage                                      │
+├─────────────────────────────────────────────────────────────┤
+│  Shared Layer                                               │
+│  ├── TypeScript Schemas (Zod)                              │
+│  ├── Type Definitions                                       │
+│  └── Validation Logic                                       │
+└─────────────────────────────────────────────────────────────┘
+                             ↓
+                    Jira Cloud REST API v3
+            </pre>
+        </div>
+
+        <h3>Technology Stack</h3>
+        <div class="tech-stack">
+            <div class="tech-item">
+                <strong>Frontend:</strong> React 18, TypeScript, Vite, TanStack Query
+            </div>
+            <div class="tech-item">
+                <strong>Backend:</strong> Express.js, Node.js, Axios
+            </div>
+            <div class="tech-item">
+                <strong>UI Library:</strong> Radix UI, shadcn/ui components
+            </div>
+            <div class="tech-item">
+                <strong>Styling:</strong> Tailwind CSS with custom design tokens
+            </div>
+            <div class="tech-item">
+                <strong>Forms:</strong> React Hook Form with Zod validation
+            </div>
+            <div class="tech-item">
+                <strong>Routing:</strong> Wouter for lightweight client-side routing
+            </div>
+        </div>
+
+        <h2>🚀 Getting Started</h2>
+
+        <h3>Prerequisites</h3>
+        <ul>
+            <li><strong>Node.js 18+</strong> - Runtime environment</li>
+            <li><strong>Jira Cloud instance</strong> - Active Atlassian account</li>
+            <li><strong>Jira API token</strong> - <a href="https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/" target="_blank">Generate from Atlassian account</a></li>
+        </ul>
+
+        <h3>Installation Steps</h3>
+        <ol class="installation-steps">
+            <li>
+                <strong>Clone the repository</strong>
+                <div class="code-block">git clone &lt;repository-url&gt;
+cd jira-desktop-client</div>
+            </li>
+            <li>
+                <strong>Install dependencies</strong>
+                <div class="code-block">npm install</div>
+            </li>
+            <li>
+                <strong>Start the development server</strong>
+                <div class="code-block">npm run dev</div>
+            </li>
+            <li>
+                <strong>Open your browser</strong>
+                <p>Navigate to <code>http://localhost:5000</code></p>
+            </li>
+        </ol>
+
+        <h2>📖 Usage Guide</h2>
+
+        <h3>Initial Setup</h3>
+        <ol>
+            <li>Click <strong>"Connect to Jira"</strong> in the application</li>
+            <li>Enter your Jira credentials:
+                <ul>
+                    <li><strong>Domain:</strong> your-company.atlassian.net</li>
+                    <li><strong>Email:</strong> Your Jira account email</li>
+                    <li><strong>API Token:</strong> Generated from your Atlassian account</li>
+                </ul>
+            </li>
+            <li>Click <strong>"Connect"</strong> to validate and save credentials</li>
+        </ol>
+
+        <h3>Searching for Issues</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>Quick Search</h4>
+                <p>Enter an issue key (e.g., "PROJ-123") in the Quick Issue Lookup field for instant results.</p>
+                <div class="code-block">Example: JIRA-1234</div>
+            </div>
+            <div class="feature-card">
+                <h4>JQL Search</h4>
+                <p>Use Jira Query Language for advanced searches with complex filtering.</p>
+                <div class="code-block">project = "TEST" AND status = "In Progress"
+assignee = currentUser() AND sprint in openSprints()</div>
+            </div>
+        </div>
+
+        <h3>Viewing Issue Details</h3>
+        <ul>
+            <li>Click any issue from search results to view detailed information</li>
+            <li>Navigate through subtasks and read comments with timestamps</li>
+            <li>See real-time status, priority, and assignment information</li>
+            <li>View sprint information and component details</li>
+        </ul>
+
+        <h2>🔧 API Integration</h2>
+        <p>The application integrates with <strong>Jira Cloud REST API v3</strong>:</p>
+        <ul>
+            <li><strong>Authentication:</strong> Basic Auth using email + API token</li>
+            <li><strong>Issue Lookup:</strong> <code>/rest/api/3/issue/{issueKey}</code></li>
+            <li><strong>JQL Search:</strong> <code>/rest/api/3/search</code></li>
+            <li><strong>Field Expansion:</strong> Automatically includes subtasks and comments</li>
+            <li><strong>Error Handling:</strong> Comprehensive error responses with user-friendly messages</li>
+        </ul>
+
+        <h2>🛠️ Development</h2>
+
+        <h3>Available Scripts</h3>
+        <div class="code-block">npm run dev    # Start development server with hot reload
+npm run build  # Build for production
+npm start      # Start production server</div>
+
+        <h3>Project Structure</h3>
+        <div class="code-block">jira-desktop-client/
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── components/     # UI components
+│   │   ├── pages/         # Application pages
+│   │   ├── services/      # API service layer
+│   │   ├── hooks/         # Custom React hooks
+│   │   └── lib/           # Utility functions
+├── server/                # Express backend
+│   ├── index.ts           # Server entry point
+│   ├── routes.ts          # API route definitions
+│   ├── storage.ts         # Data storage interface
+│   └── vite.ts            # Vite development server
+├── shared/                # Shared types and schemas
+│   └── schema.ts          # Zod schemas and TypeScript types
+└── package.json           # Project dependencies</div>
+
+        <h3>Key Development Features</h3>
+        <ul>
+            <li>Hot reload for both frontend and backend</li>
+            <li>TypeScript strict mode with full type safety</li>
+            <li>Shared schemas between client and server</li>
+            <li>Component library with consistent design system</li>
+            <li>Real-time API validation and error handling</li>
+        </ul>
+
+        <div class="warning">
+            <h4>⚠️ Important Notes</h4>
+            <ul>
+                <li><strong>Demo Storage:</strong> Currently uses in-memory storage (credentials are not persisted between sessions)</li>
+                <li><strong>Result Limit:</strong> JQL queries are limited to 50 search results per request</li>
+                <li><strong>Jira Cloud Only:</strong> Requires Jira Cloud (does not support Jira Server)</li>
+                <li><strong>API Token Required:</strong> You must generate an API token from your Atlassian account</li>
+            </ul>
+        </div>
+
+        <h2>🔮 Future Enhancements</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>🔄 Issue Management</h4>
+                <ul>
+                    <li>Edit issue details</li>
+                    <li>Create new comments</li>
+                    <li>Update issue status</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>📊 Advanced Views</h4>
+                <ul>
+                    <li>Sprint planning interface</li>
+                    <li>Kanban board view</li>
+                    <li>Burndown charts</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>🎨 Customization</h4>
+                <ul>
+                    <li>Dark mode toggle</li>
+                    <li>Custom themes</li>
+                    <li>Layout preferences</li>
+                </ul>
+            </div>
+            <div class="feature-card">
+                <h4>🔧 Productivity</h4>
+                <ul>
+                    <li>Export functionality</li>
+                    <li>Bulk operations</li>
+                    <li>Keyboard shortcuts</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>🤝 Contributing</h2>
+        <ol>
+            <li>Fork the repository</li>
+            <li>Create a feature branch (<code>git checkout -b feature/amazing-feature</code>)</li>
+            <li>Commit your changes (<code>git commit -m 'Add amazing feature'</code>)</li>
+            <li>Push to the branch (<code>git push origin feature/amazing-feature</code>)</li>
+            <li>Open a Pull Request</li>
+        </ol>
+
+        <h2>📄 License</h2>
+        <p>This project is licensed under the <strong>MIT License</strong> - see the <a href="LICENSE">LICENSE</a> file for details.</p>
+
+        <div class="footer">
+            <p>Built with ❤️ using React, Express, and modern web technologies</p>
+            <div>
+                <span class="badge">React 18</span>
+                <span class="badge">TypeScript</span>
+                <span class="badge">Express.js</span>
+                <span class="badge">Tailwind CSS</span>
+                <span class="badge">Jira API</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
